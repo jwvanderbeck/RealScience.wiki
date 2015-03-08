@@ -108,3 +108,4 @@ RealScience allows for using many different properties for defining conditions, 
 * Velocity
 * Biome, Situation masks
 * Planetary Body
+* Craft orientation.  A weather or mapping satellite that isn't pointing at the planet is pretty useless.  Probably better to do this by part orientation (and make it part of the Part condition?) but I am unsure at the moment if that is possible.
