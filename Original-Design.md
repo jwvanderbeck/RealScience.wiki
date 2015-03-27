@@ -1,6 +1,8 @@
 RealScience Design
 ==================
 
+Note: This is the original design for RealScience, from which the actual plugin was built.  While the end result is close, it isn't an exact match.  The actual documentation is in a different place and more accurate.
+
 Core Design Goals
 -----------------
 
