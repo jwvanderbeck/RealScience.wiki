@@ -1,5 +1,7 @@
 The Orbit condition allows you to define orbital properties that mus be met.
 
+`conditionType`: **Orbit**
+
 * `eccentricityMin - float - default=0`
 * `eccentricityMax - float - default=1`
 * `apoapsisMin - float - default=float.MinValue`
