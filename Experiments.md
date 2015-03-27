@@ -52,6 +52,13 @@ Each individual type of condition will have its own specific properties, and you
 * `exclusion - string - default=none`: *Valid values: fail|reset*.  This property only matters if `restriction` is true.  In the case of a restriction being met, normally the experiment just pauses until the restriction is unmet.  However, by setting an `exclusion` you can make the penalties a bit more severe.  If set to `fail` and the restriction is met, the entire experiment is failed and can no longer be completed.  If set to `reset` and the restriction is met, all collected research data is wiped, and the experiment must be started over.
 * `dataRateModifier - float - default=1`: This can be used to modify the `researchDataRate` as defined in the base experiment.  It is a multiplier, and thus a value of 1 means no change.  You could for example use this to allow some conditions to be more favorable than others and result in quicker collection of data.  Or the opposite.
 
+Conditions must be placed inside the experiment config, and look like:
+
+    condition
+    {
+        // condition properties
+    }
+
 Condition Groups
 ----------------
 Condition groups are simply collections of conditions in either an AND or an OR logical grouping that allows for more complex condition logic.  There is no hard limit of the number of allowed groups, nor how many conditions they may contain.  In order for an experiment to be continue, all given groups must evaluate as valid.
@@ -60,6 +67,16 @@ Condition groups have the same `restriction` and `exclusion` properties as defin
 
 In addition to the `restriction` and `exclusion` properties, condition groups have the following property:
 * `groupType - string - default="or"`: *Valid values: or|and*.  If group type is `or` then only one condition in the group must be valid for the group to be valid.  Conditions are evaluated first to last and evaluation stops once one is found to be valid.  If the group type is `and` then all conditions in the group must be valid for the group to be valid.
+
+Like conditions, conditions groups must be placed inside the experiment definition, and will look somethign like this:
+
+    conditionGroup
+    {
+        condition
+        {
+            // condition properties
+        }
+    }
 
 Supported Conditions
 --------------------
