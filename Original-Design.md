@@ -14,7 +14,7 @@ Scientific Experiments
 
 In stock KSP science is a very arcadey "whack-a-mole" system whereby the user basically mounts some specific part, then goes to the proper situation and clicks a button, and boom gets science points.  Even worse, you often get into this style of drifting in an orbit time warping hoping to catch a biome you don't already have so you can quickly hit the button and get more points.  The system has even spawned mods like ScienceHelper which while a great mod is just a band-aid on top of a bad system.
 
-In RealScience, experiments are things that actually take time to be done.  The core tenant of any RealScience experiment is that you gather data over time while your craft is meets the experiment's conditions, and then once you have enough data, you can analyze that data to complete the experiment and gain completion points.  These points can be either stock KSP science points, or points in a specific science discipline if using the RealScience tech tree replacement.
+In RealScience, experiments are things that actually take time to be done.  The core tenet of any RealScience experiment is that you gather data over time while your craft is meets the experiment's conditions, and then once you have enough data, you can analyze that data to complete the experiment and gain completion points.  These points can be either stock KSP science points, or points in a specific science discipline if using the RealScience tech tree replacement.
 
 To give the authors of KSP gameplay mods the most control over defining experiments, RealScience uses a somewhat complex but very powerful system to define how a science experiment works, under what conditions data can be gathered, etc.
 
