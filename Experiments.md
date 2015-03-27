@@ -63,5 +63,5 @@ In addition to the `restriction` and `exclusion` properties, condition groups ha
 
 Supported Conditions
 --------------------
-Orbit
-Altitude
+[Orbit](Condition:-Orbit)
+[Altitude](Condition:-Altitude)
