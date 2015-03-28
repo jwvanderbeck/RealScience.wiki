@@ -88,3 +88,4 @@ Supported Conditions
 * [Part](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Part)
 * [Resource](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Resource)
 * [Situation](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Situation)
+* [SurfaceSpeed](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-SurfaceSpeed)
