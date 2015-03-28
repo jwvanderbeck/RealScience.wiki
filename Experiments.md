@@ -82,3 +82,6 @@ Supported Conditions
 --------------------
 * [Orbit](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Orbit)
 * [Altitude](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Altitude)
+* [Biome](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Biome)
+* [Body](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Body)
+* [Situation](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Situation)
