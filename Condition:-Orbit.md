@@ -10,3 +10,7 @@ The Orbit condition allows you to define orbital properties that mus be met.
 * `periapsisMax - float - default=float.MaxValue`
 * `inclinationMin - float - default=0`
 * `inclinationMax - float - default=180`
+* `velocityMin - float - default=0`
+* `velocityMax - float - default=float.MaxValue`
+
+**Note**: `velocityMin` and `velocityMax` in this condition refer to orbital velocity only.
