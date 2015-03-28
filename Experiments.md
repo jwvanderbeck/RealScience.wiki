@@ -80,8 +80,11 @@ Like conditions, conditions groups must be placed inside the experiment definiti
 
 Supported Conditions
 --------------------
-* [Orbit](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Orbit)
 * [Altitude](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Altitude)
 * [Biome](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Biome)
 * [Body](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Body)
+* [GeeForce](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-GeeForce)
+* [Orbit](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Orbit)
+* [Part](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Part)
+* [Resource](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Resource)
 * [Situation](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Situation)
