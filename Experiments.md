@@ -42,6 +42,7 @@ Experiment Properties
 * `autoTransmit - bool - default= rue`: Once the analysis phase is complete, should the experiment auto transmit the results? If false, the user must manually initiate transmission to complete the experiment.
 * `dataPerPacket - float - default=0`: Defines the overall transmission size of the data by specifying how much research data can be transmitted per packet.
 * `canFailAtAnyTime - bool - default=false`: By default an experiment can only be failed (based on conditions) during the research phase.  By setting this property to true, the experiment can be failed at any time.
+* `transmitValue - float - default=1`: Indicates how much research data can be transmitted for science gains, versus how much needs to be recovered.  A value of 1, the default, means 100% of the data can be transmitted for science.  If the value is less than 1, then some portion of the data is held back and science is only gained on that portion when the craft is recovered.
 
 Conditions
 ----------
