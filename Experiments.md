@@ -10,16 +10,18 @@ The experiment definition defines what the experiment is, how it should appear t
 
 Unlike in Stock KSP, experiments in RealScience are designed to actually take time.  You need to **perform** the research, not just click a button at the right time.
 
-Completing an experiment moves the player through three main phases:
+Typically completing an experiment moves the player through three main phases:
 1. Research
 2. Analysis
 3. Transmission
 
 First the player needs to collect research data.  This is usually where the bulk of the time will be spent.  Research Data is an abstract concept, but represents the actual work of performing experiments and recording results.  For defining the research phase of an experiment, you have two main properties.  `requiredData` and `researchDataRate`.  The first indicates how much research data the player needs to collect, and the second indicates the rate at which it is gained.  The value is in data per second.  Research data can only be collected while the experiment conditions are valid.  Conditions will be covered later.
 
-Once all the research data has been collected, the player needs to analyze the data.  This is really just a time wasting phase, and can be as short or long as you desire.  No resources are used during this pahse, and no conditions need be met.  The property `analysisTime` simply indicates how many seconds the player must spend analyzing the data.
+Once all the research data has been collected, the player needs to analyze the data.  This is really just a time wasting phase, and can be as short or long as you desire.  No resources are used during this phase, and no conditions need be met.  The property `analysisTime` simply indicates how many seconds the player must spend analyzing the data.
 
 Lastly, once all the data is collected, and analyzed, the final results must be transmitted back to KSC to collect the science points.  Data is transmitted just like any science experiment, and the size of the data for transmission can be defined by the `dataSize` property.
+
+However experiments can also be what are known as *open ended* experiments.  In this type of experiment, there is not defined amount of data needed to complete the experiment.  Instead once the player starts the experiment, it continues to run, constantly transmitting the research back to KSC for small bits of science over time.  The experiment will continue to run like this until the player pauses it, or the defined maximum data cap is reached.
 
 Experiment Properties
 ---------------------
@@ -27,17 +29,19 @@ Experiment Properties
 * `experimentName - string`: Internal name for the experiment.  Must be unique.
 * `experimentTitle - string`: Player friendly experiment name show to the player.
 * `description - string`: A full description of what the experiment is, its requirements, flavor text, etc.
-* `requiredData - float`: The amount of research data that must be accumulated.
+* `requiredData - float`: If greater than 0, the amount of research data that must be accumulated to complete a standard experiment.  **One of `requiredData` or `maximumData` must be above 0.  Which one is determines whether the experiment is open ended or not.
+* `maximumData - float`: If greater than 0, the experiment is considered an *open ended* experiment, and this property indicates the maximum amount of research data, and indirectly science, the player can obtain.
 
 **Optional**
 * `discipline - string - default=science`: Currently unused.  This will be used in Phase 2 of RealScience to denote what type of points are being awarded for the experiment.
 * `analysisTime - float - default=0`: Amount of seconds required to analyze the research data.
-* `scienceValue - float - default=0`: How many points to be awarded for completing this experiment.
+* `scienceValuePerData - float - default=0`: Defines how much science the experiment is worth when transmitted.  The total amount of science awarded is this times the amount of *researchData* collected.
 * `researchDataRate - float - default=1`: Amount of research data reward per second during the research phase.
 * `multiFlight - bool - default=false`: Can this experiment be conducted over multiple flights? ##Not currently supported.**
 * `autoAnalyze - bool - default=true`: Once the research phase is complete, should the experiment auto advance to analysis? If false, the user must initiate analysis manually.
 * `autoTransmit - bool - default= rue`: Once the analysis phase is complete, should the experiment auto transmit the results? If false, the user must manually initiate transmission to complete the experiment.
-* `dataSize - float - default=0`: Number of packets that must be transmitted to complete the experiment.
+* `dataPerPacket - float - default=0`: Defines the overall transmission size of the data by specifying how much research data can be transmitted per packet.
+* `canFailAtAnyTime - bool - default=false`: By default an experiment can only be failed (based on conditions) during the research phase.  By setting this property to true, the experiment can be failed at any time.
 
 Conditions
 ----------
