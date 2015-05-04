@@ -88,6 +88,7 @@ Supported Conditions
 * [Altitude](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Altitude)
 * [Biome](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Biome)
 * [Body](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Body)
+* [Crew](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Crew)
 * [GeeForce](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-GeeForce)
 * [Orbit](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Orbit)
 * [Part](https://github.com/jwvanderbeck/RealScience/wiki/Condition:-Part)
