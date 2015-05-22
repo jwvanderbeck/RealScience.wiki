@@ -46,6 +46,21 @@ A research unit is composed of multiple individual instrument readings take unde
         samplesRequired = 100
     }
 
+For certain experiments it may be desirable to limit how close together samples can be and still be useful.  This is slightly different than conditions, as it is more of a restriction on how often the research data is gathered.  For example, the experiment me be an atmospheric analysis where the player records temperature and pressure readings at various altitudes and you want to force them to collect data from various disparate altitudes instead of all at the same altitude.  You can do this with one or more `sampleLimit` nodes.  Internally this keeps a record of where each research unit was acquired, and based on the limitations will prevent the acquisition of another research unit if the craft is too close to a previous one.  **Important Note:** This system requires keeping a record of where it has recorded in the past, and therefore can result in large data sets if the restrictions are too great.  Consider the scales involved, and try to choose sensible limits.  If you are trying to map a planet, don't set 1km limits, or else you would end up with millions of sample points and the entire system would probably crash KSP.  Limitations that result in a few thousand points at most should be used.  As a safety measure you can, and should, specify `maximumDataPoints` in the definition.  If found, then the system will restrict itself to collecting only that many points total and if it needs to collect more, the oldest will be thrown out.
+
+    sampleLimit
+    {
+        limitType = altitude
+        distance = 10000 // This would be 10km of altitude
+        maximumDataPoints = 5000
+    }
+    sampleLimit
+    {
+        limitType = latlong
+        distance = 10 // This would be 10 degrees of latitude or longitude
+        maximumDataPoints = 5000
+    }
+
 **What is it Worth?**
 To define the value of a research unit, instead of a simple property, we will use a ConfigNode.  This allows for more flexibility, and will be key for example in defining differing science schools at a later date.
 
@@ -78,13 +93,6 @@ Note that this asynchronous cycle always happens, but if you would rather the ex
 A much more complete view of the system can be seen in this image, which is a diagram of the state machine used.
 
 [![](http://i.imgur.com/CXZ8YVxh.png)](http://i.imgur.com/CXZ8YVx.png)
-
-Research Speed
---------------
-**Note** this section is still a bit up in the air while I work out details.
-How fast does a player acquire research data?  This is driven by two factors; the size of the data, and the research speed of the part(s) involved in the experiment.  It may be further modified by specific conditions.  See the conditions section below.
-
-Parts define a `researchSpeed` which indicates how many packets of data can be acquired per second.  When enough packets have been acquired to hold a single unit of research (see research size above), then that unit of research is added to the system.
 
 Experiment Conditions
 ---------------------
