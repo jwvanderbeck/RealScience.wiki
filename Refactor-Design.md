@@ -4,21 +4,49 @@ This document details the thoughts behind a refactor of RealScience.  RealScienc
 
 This document attempts to take another look at the over all design of RealScience and how it might be redesigned to be cleaner, and more flexible.
 
-Experiment Definitions
-======================
+Instruments
+===========
+Instruments are essentially sensors that sample the environment, or a subject, and generate a specific type of data.  That data is then used by a research experiment.
+
+Instruments have three main properties, `sampleRate` which defines how many samples of data it can generate per second, `queueSize` which indicates the size of the data queue for storing data, and `transferRate` which indicates how many samples of data can be transferred out of the queue and into research per second.  Note that the `transferRate` is an optimum rate, but the actual transfer is driven by the research experiment that requests it, and it may not always be requesting data, so some data may build up in the queue until such time as the experiment requests more.
+
+On top of this there will be a sort of procedural parts type system where players can adjust, within configured limits, these properties on the instrument and thus affect the overall operating parameters and its launch costs.  This introduces a sort of mini-game where you can balance instrument capabilities with cost, as well as balance multiple instruments to work together optimally for a given experiment.  These properties will be controlled by a custom UI.
+
+This system also allows for instrument progression.  A thermometer in 1960 might be a lot slower for example than one in 2015.
+
+Research Experiments
+====================
+A research experiment in a nutshell is the gathering of data from instruments under certain conditions until you have enough data to gain some value from it.
 
 The Research Unit
 -----------------
-The Research Unit, (RU?) is key to the overall design.  Everything is based on it.  A research unit has a size and a value, as defined by the experiment author.  The size is set based on standard data packets.  How many packets it takes to store one unit of research gives us a concept of size.  Since transmission of data packets is controlled by antenna properties in KSP, this means that larger research units that take more packets to store, will therefore transmit slower, and smaller ones will transmit faster.  In addition, the various parts used in an experiment can have a property that defines how fast they research in terms of packets per second, and that again ties into the research unit.
+An experiment is a collection of research units, and therefore it is important to define just what a research unit is.  A research unit is a collection of instrument readings that come in, and has a certain value when it goes out (out being when it is transmitted or recovered).  So essentially you have to define two aspects of a research unit; what it is composed of, and what it is worth.
 
-Additionally a research unit has value.  Usually that is science points, but it could be almost anything including reputation, funds, Phase 2 science things, or even contract goals.  By defining what the value of a single research unit is, we allow for rewards to be given as data is transmitted rather than in one lump sum at the end.
+**What is it Composed Of?**
+A research unit is composed of multiple individual instrument readings take under certain conditions.  For example perhaps the research experiment is to monitor the physiological reactions of a monkey in sub orbital flight.  This may perhaps entail instrument readings such as EKG, ECG, Galvanic Skin Response, Body Temperature, Hydration, and a visual record from a video camera.  These are all instruments that generate data which the experiment then collects and collates as research data.  One single unit of research data therefore is X amount of data samples from a defined collection of instruments.  Each `instrumentData` line defines the instrument data needed, and how much of it is needed for a single unit of research.  When the experiment has managed to collect all the individual instrument data specified, then one unit of research data is generated.
 
-Defining the size and value of just a single unit of research allows experiments to be carried out in a variety of ways, including those that don't have clearly defined start and end points, and those that should trickle in rewards throughout the research.
+    instrumentData
+    {
+        dataType = ecg
+        samplesRequired = 10
+    }
+    instrumentData
+    {
+        dataType = ekg
+        samplesRequired = 5
+    }
+    instrumentData
+    {
+        dataType = skinSensors
+        samplesRequired = 25
+    }
+    instrumentData
+    {
+        dataType = video
+        samplesRequired = 100
+    }
 
-**Research Unit Size**
-The `researchSize` value indicates how many data packets it takes to store one research unit.
-
-**Research Unit Value**
+**What is it Worth?**
 To define the value of a research unit, instead of a simple property, we will use a ConfigNode.  This allows for more flexibility, and will be key for example in defining differing science schools at a later date.
 
     researchValue
