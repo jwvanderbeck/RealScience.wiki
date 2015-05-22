@@ -47,6 +47,10 @@ Once started an experiment goes through a life cycle of sorts.  This is a contin
 
 Note that this asynchronous cycle always happens, but if you would rather the experiment be run in a more linear, synchronous manner where the player first gathers all the research, then analyzes it, then transmits it, and then is done, you can achieve this quite easily by setting the `minimumResearch`, `maximumResearch` and `researchQueueSize` values to the same value.
 
+A much more complete view of the system can be seen in this image, which is a diagram of the state machine used.
+
+[![](http://i.imgur.com/CXZ8YVxh.png)](http://i.imgur.com/CXZ8YVx.png)
+
 Research Speed
 --------------
 **Note** this section is still a bit up in the air while I work out details.
