@@ -39,7 +39,7 @@ To define the value of a research unit, instead of a simple property, we will us
 
 Research Requirements
 ---------------------
-Once the size and value of the research is determined, it is necessary to define how much of it the experiment requires.  Here, there are three values; the minimum required to successfully complete the experiment, the maximum allowed before the experiment auto-completes, and the queue size, which indicates how much research data is accumulated internally before an analysis & transmit cycle is initiated.  These are indicated in research units, with the properties `minimumResearch`, 'maximumResearch` and `researchQueueSize` respectively.
+Once the size and value of the research is determined, it is necessary to define how much of it the experiment requires.  Here, there are three values; the minimum required to successfully complete the experiment, the maximum allowed before the experiment auto-completes, and the queue size, which indicates how much research data is accumulated internally before an analysis & transmit cycle is initiated.  These are indicated in research units, with the properties `minimumResearch`, `maximumResearch` and `researchQueueSize` respectively.
 
 The Experiment Life Cycle
 ------------------------
