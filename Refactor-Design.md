@@ -100,3 +100,9 @@ Beyond defining the properties of the experiment, you also define under what con
 
 **Failure Conditions**
 Conditions can also be defined to cause failure of the experiment if met.  If an experiment is failed, then it can not be restarted.
+
+Sample Returns
+==============
+One thing to not lose sight of is how to handle experiments involving test on a physical subject returned from a mission.  These types of thing at first glance don't really fit in well with the RealScience paradigm, but they can if we think outside the box a bit.
+
+One possible way of handling these is that the player can return samples from a mission, and when they do those samples go into an inventory of sorts maintained by RealScience at KSC.  Then the player can at will essentially do the same sort of experiments as normal on these samples, but instead of doing it on a flight, they do it in a special GUI right there at KSC.  Possibly inside the R&D building if it is possible to hook into that.  Samples should degrade with each experiment run on them, and they should have a finite amount somehow defined by what the player brought back.
