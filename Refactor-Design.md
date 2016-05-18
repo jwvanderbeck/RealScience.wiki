@@ -70,6 +70,7 @@ To define the value of a research unit, instead of a simple property, we will us
         value = 5
         transmitValue = 0.8
         recoverValue = 0.2
+        canTransmit = True
     }
 
     researchValue
@@ -78,6 +79,17 @@ To define the value of a research unit, instead of a simple property, we will us
         value = 1
         transmitValue = 1.0
         recoverValue = 0.0
+        canTransmit = True
+    }
+
+    researchValue
+    {
+        reward = custom_science
+        school = Physics
+        value = 1
+        transmitValue = 0.0
+        recoverValue = 1.0
+        canTransmit = False
     }
 
 Research Requirements
